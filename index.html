@@ -151,6 +151,10 @@ body{font-size:15px;line-height:1.65}header{background:#14283f;border-bottom:1px
   #panel-nutrition .nut-count{text-align:left;display:flex;align-items:center;gap:8px}
   #panel-nutrition .nutrition-table tbody tr{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+.recipe-image{display:block;width:100%;max-height:520px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin:0 0 20px}
+.meal-photo{width:100%;max-width:160px;aspect-ratio:4/3;object-fit:cover;border-radius:9px;flex:none}
+@media(max-width:760px){.recipe-image{max-height:none;margin:0 0 16px;border-radius:11px}.meal-photo{max-width:110px}}
 </style>
 </head>
 <body>
@@ -187,6 +191,7 @@ body{font-size:15px;line-height:1.65}header{background:#14283f;border-bottom:1px
   <div class="actions">
   <button id="save">Save to this week</button>
   <button id="spin">Pick another dinner</button></div>
+  <img id="recipeImage" class="recipe-image" alt="" hidden>
   <div class="recipe-grid"><div><h2>Ingredients</h2>
   <ul id="ingredients"></ul>
   </div><div><h2>Cooking instructions</h2>
@@ -1351,10 +1356,22 @@ function savedServings(name) { return mealServings[name] || 4; }
 function recipeTitle(name) {
   return name.replace(/\b[a-z]/gi, letter => letter.toUpperCase());
 }
+function recipeImagePath(name) {
+  return "images/" + name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") + ".webp";
+}
+function setRecipePhoto(img, r) {
+  img.hidden = true;
+  img.alt = "AI-generated illustration of " + recipeTitle(r.name) + " with " + r.healthySides;
+  img.onload = () => { img.hidden = false; };
+  img.onerror = () => { img.hidden = true; };
+  img.src = recipeImagePath(r.name);
+  if (img.complete && img.naturalWidth) img.hidden = false;
+}
 function show(index) {
   current = index;
   const r = recipes[current];
   document.getElementById("name").textContent = recipeTitle(r.name);
+  setRecipePhoto(document.getElementById("recipeImage"), r);
   document.getElementById("recipeDescription").textContent = mealDescriptions[r.name].description;
   document.getElementById("recipeSides").textContent = "Added healthy sides: " + r.healthySides + (mealDescriptions[r.name].sides === "No separate side specified" ? "" : " · Original included sides: " + mealDescriptions[r.name].sides);
   document.getElementById("time").textContent = "About " + r.time + " minutes. Serves " + document.getElementById("people").value + ", about " + r.calories + " calories per serving (" + Math.round(r.calories/2000*100) + "% of 2,000 calories)." +
@@ -1749,6 +1766,7 @@ function showWeek() {
     const servings = savedServings(name);
     const li = document.createElement("li");
     const heading = document.createElement("div"); heading.className = "meal-heading";
+    const photo = document.createElement("img"); photo.className = "meal-photo"; photo.loading = "lazy"; setRecipePhoto(photo, r); heading.append(photo);
     const title = document.createElement("div"); title.className = "meal-title";
     title.textContent = `${index + 1}. ${recipeTitle(name)}`;
     const meta = document.createElement("small"); meta.className = "meal-meta";
