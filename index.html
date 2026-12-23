@@ -14,12 +14,12 @@
 
 #week{list-style:none;padding:0;display:grid;gap:12px}#week>li{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}.meal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.meal-title{font-weight:700;font-size:18px}.meal-meta{display:block;color:var(--muted);font-size:13px}.meal-controls,.planner-tools{display:flex;gap:8px;flex-wrap:wrap}#week .meal-controls button{margin:0;padding:8px 12px}.planner-tools button{background:var(--surface);color:var(--accent);border-color:var(--line);font-size:14px;padding:8px 12px}.meal-detail{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.meal-detail .recipe-grid{margin-top:16px}.meal-detail .recipe-grid h3{margin:0 0 12px}.meal-detail .meal-ingredients,.meal-detail .meal-steps{list-style:none;margin:0;padding:0}.meal-detail .meal-ingredients li{padding:8px 0;border-bottom:1px solid var(--line)}.meal-detail .meal-steps{counter-reset:mealstep}#week .meal-detail .meal-steps > li{counter-increment:mealstep;display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px;align-items:start;padding:0 0 16px;border:0;min-height:36px;overflow-wrap:anywhere}#week .meal-detail .meal-steps > li:before{content:counter(mealstep,decimal-leading-zero);position:static;background:var(--soft);color:var(--accent);border:1px solid var(--line);border-radius:8px;width:30px;height:30px;display:grid;place-items:center;font-weight:700;font-size:13px}.meal-summary{background:var(--soft);padding:12px;border-radius:8px;color:var(--muted);font-size:14px;margin:0}.planner-hint{color:var(--muted);font-size:14px}
 #panel-recipes > .actions { margin: 12px 0 24px; }
-.recipe-description{color:var(--muted);font-size:15px;margin:0 0 6px;font-weight:400;line-height:1.55}.recipe-sides{font-size:13px;color:var(--muted);margin:0 0 16px;font-weight:400}.meal-title{flex:1;min-width:0}.meal-title .recipe-description{margin-top:5px}.meal-title .recipe-sides{margin-bottom:6px}
+.recipe-description{color:var(--muted);font-size:15px;margin:0 0 14px;font-weight:400;line-height:1.55}.meal-title{flex:1;min-width:0}.meal-title .recipe-description{margin:5px 0 8px}
 
 /* Mobile app shell: existing data and behavior are retained. */
 nav button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px}nav svg{width:22px;height:22px;flex:none}nav{position:sticky;top:10px;z-index:20}button{min-height:44px}#week .meal-controls button,.planner-tools button{min-height:44px}#recipeSearch, #people{min-height:46px;font-size:16px}section{min-width:0}#panel-recipes>.actions{padding-top:0;border:0}#panel-recipes>.actions button{min-height:50px;border-radius:13px}#panel-recipes>.recipe-grid>div{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:20px}#time{line-height:1.65}#steps li{overflow-wrap:anywhere}#grocery label{min-height:44px;align-items:center}#grocery input{width:23px;height:23px;margin:0}header{padding-top:max(24px,env(safe-area-inset-top))}button{-webkit-tap-highlight-color:transparent} 
 @media(max-width:760px){
- body{line-height:1.55}header{padding: max(16px,env(safe-area-inset-top)) 18px 18px}.brand{font-size:25px}.eyebrow{font-size:10px}.subtitle{font-size:12px;margin-top:4px}main{padding:14px 12px calc(100px + env(safe-area-inset-bottom));max-width:560px}nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:3px;box-shadow:0 -5px 24px #14283f18;z-index:100}nav button{flex-direction:column;gap:4px;font-size:11px;line-height:1.15;padding:7px 2px;min-height:58px;border-radius:13px}nav button[aria-selected=true]{background:var(--soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--line)}nav svg{width:23px;height:23px}section{padding:16px;border-radius:20px}h1{font-size:30px}h2{font-size:22px}.search-area{padding:12px;margin-bottom:16px;border-radius:14px}.search-area h2{font-size:15px;margin-bottom:8px}.serving{justify-content:space-between;margin-bottom:20px}.section-kicker{font-size:10px}#time{padding:12px;font-size:13px}#panel-recipes>.actions{gap:8px;margin:12px 0 20px}.actions button{font-size:15px}#panel-recipes>.recipe-grid{margin-top:12px;gap:14px}#panel-recipes>.recipe-grid>div{padding:14px}#week>li{padding:13px}.meal-heading{align-items:flex-start;flex-direction:column}.meal-title{width:100%}.meal-controls{width:100%}.meal-controls button{flex:1}.stat{padding:12px}.stats{gap:8px}.planner-tools button{flex:1}#clear{width:100%}footer{padding-top:18px} .recipe-description{font-size:15px} .recipe-sides{font-size:13px}
+ body{line-height:1.55}header{padding: max(16px,env(safe-area-inset-top)) 18px 18px}.brand{font-size:25px}.eyebrow{font-size:10px}.subtitle{font-size:12px;margin-top:4px}main{padding:14px 12px calc(100px + env(safe-area-inset-bottom));max-width:560px}nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:3px;box-shadow:0 -5px 24px #14283f18;z-index:100}nav button{flex-direction:column;gap:4px;font-size:11px;line-height:1.15;padding:7px 2px;min-height:58px;border-radius:13px}nav button[aria-selected=true]{background:var(--soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--line)}nav svg{width:23px;height:23px}section{padding:16px;border-radius:20px}h1{font-size:30px}h2{font-size:22px}.search-area{padding:12px;margin-bottom:16px;border-radius:14px}.search-area h2{font-size:15px;margin-bottom:8px}.serving{justify-content:space-between;margin-bottom:20px}.section-kicker{font-size:10px}#time{padding:12px;font-size:13px}#panel-recipes>.actions{gap:8px;margin:12px 0 20px}.actions button{font-size:15px}#panel-recipes>.recipe-grid{margin-top:12px;gap:14px}#panel-recipes>.recipe-grid>div{padding:14px}#week>li{padding:13px}.meal-heading{align-items:flex-start;flex-direction:column}.meal-title{width:100%}.meal-controls{width:100%}.meal-controls button{flex:1}.stat{padding:12px}.stats{gap:8px}.planner-tools button{flex:1}#clear{width:100%}footer{padding-top:18px} .recipe-description{font-size:15px} 
 }
 
 /* Mobile bottom navigation: slate blue with high-contrast icons. */
@@ -44,7 +44,7 @@ nav{background:var(--ribbon);border-color:transparent}nav button{color:#e1ebf7}n
 section{border-top:4px solid var(--accent)}section h1,section>h2,.section-kicker,.search-area h2{color:var(--accent)}
 #panel-recipes>.recipe-grid>div:first-child{background:var(--grocery-soft);border-color:var(--grocery)}#panel-recipes>.recipe-grid>div:first-child h2{color:var(--grocery)}
 #panel-recipes>.recipe-grid>div:nth-child(2){background:var(--blue-soft);border-color:var(--blue)}#panel-recipes>.recipe-grid>div:nth-child(2) h2{color:var(--blue)}#steps li:before{background:var(--blue);color:var(--on);border:0}
-#recipeSides{background:var(--grocery-soft);color:var(--grocery);border-radius:9px;padding:10px 12px}#time{background:var(--gold-soft);color:var(--gold);border-color:var(--gold)}
+#time{background:var(--gold-soft);color:var(--gold);border-color:var(--gold)}
 #spin{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}#week>li{border-left:4px solid var(--planner)}#week .meal-title{color:var(--planner)}#week .meal-detail{color:var(--text)}#week .meal-detail .meal-steps>li:before{background:var(--planner);color:var(--on);border:0}
 .stat:nth-child(1){--metric:var(--recipe);background:var(--recipe-soft)}.stat:nth-child(2){--metric:var(--grocery);background:var(--grocery-soft)}.stat:nth-child(3){--metric:var(--blue);background:var(--blue-soft)}.stat:nth-child(4){--metric:var(--gold);background:var(--gold-soft)}.stat:nth-child(5){--metric:var(--pink);background:var(--pink-soft)}.stat{border-top:3px solid var(--metric,var(--nutrition))}.stat strong{color:var(--metric,var(--nutrition))}.nutrition-table th{background:var(--nutrition-soft);color:var(--nutrition)}.nutrition-table tbody tr:nth-child(even){background:var(--nutrition-soft)}
 #total{background:var(--grocery-soft);color:var(--grocery);border-color:var(--grocery)}#storeChoice{border-color:var(--grocery)}#storeComparison>*{border-radius:10px;background:var(--grocery-soft)}#grocery li:nth-child(even){background:var(--grocery-soft)}#grocery li{padding-inline:10px;border-radius:6px}a{color:var(--accent)}
@@ -54,7 +54,7 @@ section{border-top:4px solid var(--accent)}section h1,section>h2,.section-kicker
 
 /* Refined visual system: restrained accents and neutral surfaces. */
 :root{--bg:#f3f5f7;--surface:#ffffff;--soft:#f6f8fa;--text:#17283a;--muted:#526477;--line:#dce3e9;--shadow:0 3px 14px #14283f09;--recipe:#315c79;--recipe-soft:#edf3f7;--planner:#236b65;--planner-soft:#edf5f3;--nutrition:#62527e;--nutrition-soft:#f3f0f7;--grocery:#39674b;--grocery-soft:#edf4ef;--gold:#806027;--gold-soft:#f7f3e9;--blue:#315c79;--blue-soft:#edf3f7;--pink:#80546b;--pink-soft:#f6eff3;--ribbon:#14283f;--on:#fff}
-body{font-size:15px;line-height:1.65}header{background:#14283f;border-bottom:1px solid #34495d;padding-block:24px}.brand{font-weight:720;letter-spacing:-.035em}.eyebrow{letter-spacing:.14em;color:#b8c8d8}.subtitle{color:#c7d2df}main{max-width:1120px}section{border:1px solid var(--line);border-radius:16px;padding:30px}section h1,section>h2{color:var(--text)}.section-kicker,.search-area h2{color:var(--muted)}h1{letter-spacing:-.04em;font-weight:730}h2{font-weight:680}nav{border:1px solid #30465b;border-radius:13px;padding:6px;gap:5px}nav button{color:#cbd7e3;font-weight:600}nav button[aria-selected=true]{background:#e8eff5;color:#14283f;box-shadow:none}nav svg{stroke-width:1.65}button{border-radius:9px;font-weight:650}#panel-recipes>.actions button{border-radius:10px}#save{background:#315c79;color:#fff}#spin{background:var(--surface);color:var(--blue);border-color:var(--line)}.search-area{background:var(--soft);border-color:var(--line);border-radius:12px}#panel-recipes>.recipe-grid>div:first-child,#panel-recipes>.recipe-grid>div:nth-child(2){background:var(--surface);border:1px solid var(--line);border-radius:12px}#panel-recipes>.recipe-grid>div:first-child h2{color:var(--grocery)}#panel-recipes>.recipe-grid>div:nth-child(2) h2{color:var(--blue)}#steps li:before,#week .meal-detail .meal-steps>li:before{background:var(--blue-soft);color:var(--blue);border:1px solid var(--line)}#recipeSides{background:var(--grocery-soft);color:var(--grocery);border-radius:8px;border:1px solid var(--line)}#time{background:var(--soft);color:var(--muted);border-color:var(--line)}#week>li{border:1px solid var(--line);border-left:3px solid var(--planner);border-radius:10px}#week .meal-title{color:var(--text)}.stat{background:var(--surface)!important;border:1px solid var(--line);border-top:3px solid var(--metric,var(--nutrition));border-radius:10px}.stat strong{font-weight:700}.nutrition-table th{background:var(--soft);color:var(--muted)}.nutrition-table tbody tr:nth-child(even){background:var(--soft)}#total{background:var(--grocery-soft);border-color:var(--line)}#storeChoice{border-color:var(--line)}#storeComparison>*{background:var(--soft)}#grocery li:nth-child(even){background:transparent}#grocery li{border-radius:0;padding-inline:4px}input,select{border-color:var(--line)}
+body{font-size:15px;line-height:1.65}header{background:#14283f;border-bottom:1px solid #34495d;padding-block:24px}.brand{font-weight:720;letter-spacing:-.035em}.eyebrow{letter-spacing:.14em;color:#b8c8d8}.subtitle{color:#c7d2df}main{max-width:1120px}section{border:1px solid var(--line);border-radius:16px;padding:30px}section h1,section>h2{color:var(--text)}.section-kicker,.search-area h2{color:var(--muted)}h1{letter-spacing:-.04em;font-weight:730}h2{font-weight:680}nav{border:1px solid #30465b;border-radius:13px;padding:6px;gap:5px}nav button{color:#cbd7e3;font-weight:600}nav button[aria-selected=true]{background:#e8eff5;color:#14283f;box-shadow:none}nav svg{stroke-width:1.65}button{border-radius:9px;font-weight:650}#panel-recipes>.actions button{border-radius:10px}#save{background:#315c79;color:#fff}#spin{background:var(--surface);color:var(--blue);border-color:var(--line)}.search-area{background:var(--soft);border-color:var(--line);border-radius:12px}#panel-recipes>.recipe-grid>div:first-child,#panel-recipes>.recipe-grid>div:nth-child(2){background:var(--surface);border:1px solid var(--line);border-radius:12px}#panel-recipes>.recipe-grid>div:first-child h2{color:var(--grocery)}#panel-recipes>.recipe-grid>div:nth-child(2) h2{color:var(--blue)}#steps li:before,#week .meal-detail .meal-steps>li:before{background:var(--blue-soft);color:var(--blue);border:1px solid var(--line)}#time{background:var(--soft);color:var(--muted);border-color:var(--line)}#week>li{border:1px solid var(--line);border-left:3px solid var(--planner);border-radius:10px}#week .meal-title{color:var(--text)}.stat{background:var(--surface)!important;border:1px solid var(--line);border-top:3px solid var(--metric,var(--nutrition));border-radius:10px}.stat strong{font-weight:700}.nutrition-table th{background:var(--soft);color:var(--muted)}.nutrition-table tbody tr:nth-child(even){background:var(--soft)}#total{background:var(--grocery-soft);border-color:var(--line)}#storeChoice{border-color:var(--line)}#storeComparison>*{background:var(--soft)}#grocery li:nth-child(even){background:transparent}#grocery li{border-radius:0;padding-inline:4px}input,select{border-color:var(--line)}
 @media(max-width:760px){header{padding: max(16px,env(safe-area-inset-top)) 18px 18px}section{padding:18px;border-radius:14px}nav{border-radius:14px 14px 0 0;border:0;border-top:1px solid #34495d;padding-bottom:calc(8px + env(safe-area-inset-bottom))}nav button{border-radius:9px}nav button[aria-selected=true]{background:#e8eff5;color:#14283f}#panel-recipes>.recipe-grid>div{padding:16px}h1{font-size:29px}}
 @media(prefers-color-scheme:dark){:root{--bg:#101923;--surface:#192634;--soft:#202f3e;--text:#edf2f6;--muted:#b5c4d2;--line:#354657;--shadow:0 3px 14px #0002;--recipe:#a7c9e0;--recipe-soft:#24394b;--planner:#8ccdc3;--planner-soft:#203b3a;--nutrition:#c5b4e0;--nutrition-soft:#342d43;--grocery:#a5cfad;--grocery-soft:#263b30;--gold:#e2c58d;--gold-soft:#3b3325;--blue:#a7c9e0;--blue-soft:#24394b;--pink:#dfb2ca;--pink-soft:#3b2c38;--on:#14283f}#save{background:#a7c9e0;color:#14283f}nav button[aria-selected=true]{background:#dbe7f1;color:#14283f}}
 
@@ -153,7 +153,7 @@ body{font-size:15px;line-height:1.65}header{background:#14283f;border-bottom:1px
 }
 
 .recipe-image{display:block;width:100%;max-height:520px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin:0 0 20px}
-.meal-photo{width:100%;max-width:160px;aspect-ratio:4/3;object-fit:cover;border-radius:9px;flex:none}
+.meal-photo{display:block;margin:8px 0;width:100%;max-width:160px;aspect-ratio:4/3;object-fit:cover;border-radius:9px;flex:none}
 @media(max-width:760px){.recipe-image{max-height:none;margin:0 0 16px;border-radius:11px}.meal-photo{max-width:110px}}
 </style>
 </head>
@@ -185,13 +185,12 @@ body{font-size:15px;line-height:1.65}header{background:#14283f;border-bottom:1px
     </select></p>
   <p class="section-kicker">Selected recipe</p>
   <h1 id="name"></h1>
+  <img id="recipeImage" class="recipe-image" alt="" hidden>
   <p id="recipeDescription" class="recipe-description"></p>
-  <p id="recipeSides" class="recipe-sides"></p>
   <p id="time"></p>
   <div class="actions">
   <button id="save">Save to this week</button>
   <button id="spin">Pick another dinner</button></div>
-  <img id="recipeImage" class="recipe-image" alt="" hidden>
   <div class="recipe-grid"><div><h2>Ingredients</h2>
   <ul id="ingredients"></ul>
   </div><div><h2>Cooking instructions</h2>
@@ -1356,6 +1355,15 @@ function savedServings(name) { return mealServings[name] || 4; }
 function recipeTitle(name) {
   return name.replace(/\b[a-z]/gi, letter => letter.toUpperCase());
 }
+function mealDescription(r) {
+  const details = mealDescriptions[r.name];
+  const originalSides = details.sides === "No separate side specified" ? [] :
+    details.sides.split(/,\s*|\s+and\s+/i);
+  const sides = [...new Set([...originalSides, ...r.healthySides.split(",")].map(side => side.trim().toLowerCase()).filter(Boolean))];
+  const sideList = sides.length > 2 ? sides.slice(0,-1).join(", ") + ", and " + sides.at(-1) : sides.join(" and ");
+  const description = details.description.trim().replace(/[.!?]+$/, "");
+  return description + "." + (sideList ? " Served with " + sideList + "." : "");
+}
 function recipeImagePath(name) {
   return "images/" + name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") + ".webp";
 }
@@ -1372,8 +1380,7 @@ function show(index) {
   const r = recipes[current];
   document.getElementById("name").textContent = recipeTitle(r.name);
   setRecipePhoto(document.getElementById("recipeImage"), r);
-  document.getElementById("recipeDescription").textContent = mealDescriptions[r.name].description;
-  document.getElementById("recipeSides").textContent = "Added healthy sides: " + r.healthySides + (mealDescriptions[r.name].sides === "No separate side specified" ? "" : " · Original included sides: " + mealDescriptions[r.name].sides);
+  document.getElementById("recipeDescription").textContent = mealDescription(r);
   document.getElementById("time").textContent = "About " + r.time + " minutes. Serves " + document.getElementById("people").value + ", about " + r.calories + " calories per serving (" + Math.round(r.calories/2000*100) + "% of 2,000 calories)." +
     " Protein " + r.protein + " g, carbs " + r.carbs + " g, fat " + r.fat + " g, fiber " + r.fiber + " g.";
   fillList("ingredients", r.ingredients.map(item => scale(item, r)));
@@ -1766,14 +1773,13 @@ function showWeek() {
     const servings = savedServings(name);
     const li = document.createElement("li");
     const heading = document.createElement("div"); heading.className = "meal-heading";
-    const photo = document.createElement("img"); photo.className = "meal-photo"; photo.loading = "lazy"; setRecipePhoto(photo, r); heading.append(photo);
+    const photo = document.createElement("img"); photo.className = "meal-photo"; photo.loading = "lazy"; setRecipePhoto(photo, r);
     const title = document.createElement("div"); title.className = "meal-title";
     title.textContent = `${index + 1}. ${recipeTitle(name)}`;
     const meta = document.createElement("small"); meta.className = "meal-meta";
     meta.textContent = `${r.time} min · ${servings} servings`;
-    const description = document.createElement("p"); description.className = "recipe-description"; description.textContent = mealDescriptions[name].description;
-    const sides = document.createElement("p"); sides.className = "recipe-sides"; sides.textContent = "Added healthy sides: " + r.healthySides + (mealDescriptions[name].sides === "No separate side specified" ? "" : " · Original included sides: " + mealDescriptions[name].sides);
-    title.append(description, sides, meta);
+    const description = document.createElement("p"); description.className = "recipe-description"; description.textContent = mealDescription(r);
+    title.append(photo, description, meta);
     const controls = document.createElement("div"); controls.className = "meal-controls";
     const detail = document.createElement("div"); detail.className = "meal-detail";
     detail.id = `saved-recipe-${index}`;
