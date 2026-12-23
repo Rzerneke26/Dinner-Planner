@@ -21,6 +21,45 @@ nav button{display:flex;align-items:center;justify-content:center;gap:9px;min-he
 @media(max-width:760px){
  body{line-height:1.55}header{padding: max(16px,env(safe-area-inset-top)) 18px 18px}.brand{font-size:25px}.eyebrow{font-size:10px}.subtitle{font-size:12px;margin-top:4px}main{padding:14px 12px calc(100px + env(safe-area-inset-bottom));max-width:560px}nav{position:fixed;top:auto;bottom:0;left:0;right:0;margin:0;border:0;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));gap:3px;box-shadow:0 -5px 24px #14283f18;z-index:100}nav button{flex-direction:column;gap:4px;font-size:11px;line-height:1.15;padding:7px 2px;min-height:58px;border-radius:13px}nav button[aria-selected=true]{background:var(--soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--line)}nav svg{width:23px;height:23px}section{padding:16px;border-radius:20px}h1{font-size:30px}h2{font-size:22px}.search-area{padding:12px;margin-bottom:16px;border-radius:14px}.search-area h2{font-size:15px;margin-bottom:8px}.serving{justify-content:space-between;margin-bottom:20px}.section-kicker{font-size:10px}#time{padding:12px;font-size:13px}#panel-recipes>.actions{gap:8px;margin:12px 0 20px}.actions button{font-size:15px}#panel-recipes>.recipe-grid{margin-top:12px;gap:14px}#panel-recipes>.recipe-grid>div{padding:14px}#week>li{padding:13px}.meal-heading{align-items:flex-start;flex-direction:column}.meal-title{width:100%}.meal-controls{width:100%}.meal-controls button{flex:1}.stat{padding:12px}.stats{gap:8px}.planner-tools button{flex:1}#clear{width:100%}footer{padding-top:18px} .recipe-description{font-size:15px} .recipe-sides{font-size:13px}
 }
+
+/* Mobile bottom navigation: slate blue with high-contrast icons. */
+@media(max-width:760px){
+ nav{background:#244c78;border-top-color:#41668e;}
+ nav button{color:#e1ebf7;}
+ nav button[aria-selected=true]{background:#ffffff;color:#244c78;box-shadow:none;}
+ nav button:focus-visible{outline-color:#ffffff;outline-offset:2px;}
+}
+@media(max-width:760px) and (prefers-color-scheme:dark){
+ nav{background:#203b59;border-top-color:#526e8d;}
+ nav button{color:#e1ebf7;}
+ nav button[aria-selected=true]{background:#dceafa;color:#14283f;}
+}
+
+/* Section-specific color system; layout and application logic unchanged. */
+:root{--bg:#f5f4f0;--nav:#14283f;--accent:#244c78;--recipe:#b45327;--recipe-soft:#fff3e9;--planner:#0f766e;--planner-soft:#eaf8f5;--nutrition:#7046a1;--nutrition-soft:#f4eefb;--grocery:#397044;--grocery-soft:#edf7ec;--gold:#92601a;--gold-soft:#fff5db;--blue:#245b91;--blue-soft:#eaf3ff;--pink:#a13d66;--pink-soft:#fceef4;--tab-ink:#fff;--ribbon:#14283f}
+header{background:linear-gradient(115deg,#14283f,#244c78 65%,#176b70);border-bottom:4px solid #d9a45d}
+nav{background:var(--ribbon);border-color:transparent}nav button{color:#e1ebf7}nav button[aria-selected=true]{color:var(--tab-ink);background:var(--tab-color);box-shadow:none}nav button:focus-visible{outline-color:#fff}
+#tab-recipes{--tab-color:#b45327}#tab-planner{--tab-color:#0f766e}#tab-nutrition{--tab-color:#7046a1}#tab-groceries{--tab-color:#397044}
+#panel-recipes{--accent:var(--recipe);--soft:var(--recipe-soft)}#panel-planner{--accent:var(--planner);--soft:var(--planner-soft)}#panel-nutrition{--accent:var(--nutrition);--soft:var(--nutrition-soft)}#panel-groceries{--accent:var(--grocery);--soft:var(--grocery-soft)}
+section{border-top:4px solid var(--accent)}section h1,section>h2,.section-kicker,.search-area h2{color:var(--accent)}
+#panel-recipes>.recipe-grid>div:first-child{background:var(--grocery-soft);border-color:var(--grocery)}#panel-recipes>.recipe-grid>div:first-child h2{color:var(--grocery)}
+#panel-recipes>.recipe-grid>div:nth-child(2){background:var(--blue-soft);border-color:var(--blue)}#panel-recipes>.recipe-grid>div:nth-child(2) h2{color:var(--blue)}#steps li:before{background:var(--blue);color:var(--on);border:0}
+#recipeSides{background:var(--grocery-soft);color:var(--grocery);border-radius:9px;padding:10px 12px}#time{background:var(--gold-soft);color:var(--gold);border-color:var(--gold)}
+#spin{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}#week>li{border-left:4px solid var(--planner)}#week .meal-title{color:var(--planner)}#week .meal-detail{color:var(--text)}#week .meal-detail .meal-steps>li:before{background:var(--planner);color:var(--on);border:0}
+.stat:nth-child(1){--metric:var(--recipe);background:var(--recipe-soft)}.stat:nth-child(2){--metric:var(--grocery);background:var(--grocery-soft)}.stat:nth-child(3){--metric:var(--blue);background:var(--blue-soft)}.stat:nth-child(4){--metric:var(--gold);background:var(--gold-soft)}.stat:nth-child(5){--metric:var(--pink);background:var(--pink-soft)}.stat{border-top:3px solid var(--metric,var(--nutrition))}.stat strong{color:var(--metric,var(--nutrition))}.nutrition-table th{background:var(--nutrition-soft);color:var(--nutrition)}.nutrition-table tbody tr:nth-child(even){background:var(--nutrition-soft)}
+#total{background:var(--grocery-soft);color:var(--grocery);border-color:var(--grocery)}#storeChoice{border-color:var(--grocery)}#storeComparison>*{border-radius:10px;background:var(--grocery-soft)}#grocery li:nth-child(even){background:var(--grocery-soft)}#grocery li{padding-inline:10px;border-radius:6px}a{color:var(--accent)}
+@media(max-width:760px){nav{background:var(--ribbon);border-top-color:#42617c}nav button[aria-selected=true]{background:var(--tab-color);color:#fff;box-shadow:none}}
+@media(prefers-color-scheme:dark){:root{--bg:#101827;--recipe:#ffb18a;--recipe-soft:#38271f;--planner:#70d7c8;--planner-soft:#183732;--nutrition:#c9a7f5;--nutrition-soft:#30243e;--grocery:#a0d59b;--grocery-soft:#243728;--gold:#f1cc82;--gold-soft:#392e1e;--blue:#a5c9f3;--blue-soft:#20334a;--pink:#f3a8c6;--pink-soft:#3b2533;--ribbon:#14283f}nav button[aria-selected=true]{color:#fff}#tab-recipes{--tab-color:#a54b24}#tab-planner{--tab-color:#11665f}#tab-nutrition{--tab-color:#694396}#tab-groceries{--tab-color:#386841}}
+
+
+/* Refined visual system: restrained accents and neutral surfaces. */
+:root{--bg:#f3f5f7;--surface:#ffffff;--soft:#f6f8fa;--text:#17283a;--muted:#526477;--line:#dce3e9;--shadow:0 3px 14px #14283f09;--recipe:#315c79;--recipe-soft:#edf3f7;--planner:#236b65;--planner-soft:#edf5f3;--nutrition:#62527e;--nutrition-soft:#f3f0f7;--grocery:#39674b;--grocery-soft:#edf4ef;--gold:#806027;--gold-soft:#f7f3e9;--blue:#315c79;--blue-soft:#edf3f7;--pink:#80546b;--pink-soft:#f6eff3;--ribbon:#14283f;--on:#fff}
+body{font-size:15px;line-height:1.65}header{background:#14283f;border-bottom:1px solid #34495d;padding-block:24px}.brand{font-weight:720;letter-spacing:-.035em}.eyebrow{letter-spacing:.14em;color:#b8c8d8}.subtitle{color:#c7d2df}main{max-width:1120px}section{border:1px solid var(--line);border-radius:16px;padding:30px}section h1,section>h2{color:var(--text)}.section-kicker,.search-area h2{color:var(--muted)}h1{letter-spacing:-.04em;font-weight:730}h2{font-weight:680}nav{border:1px solid #30465b;border-radius:13px;padding:6px;gap:5px}nav button{color:#cbd7e3;font-weight:600}nav button[aria-selected=true]{background:#e8eff5;color:#14283f;box-shadow:none}nav svg{stroke-width:1.65}button{border-radius:9px;font-weight:650}#panel-recipes>.actions button{border-radius:10px}#save{background:#315c79;color:#fff}#spin{background:var(--surface);color:var(--blue);border-color:var(--line)}.search-area{background:var(--soft);border-color:var(--line);border-radius:12px}#panel-recipes>.recipe-grid>div:first-child,#panel-recipes>.recipe-grid>div:nth-child(2){background:var(--surface);border:1px solid var(--line);border-radius:12px}#panel-recipes>.recipe-grid>div:first-child h2{color:var(--grocery)}#panel-recipes>.recipe-grid>div:nth-child(2) h2{color:var(--blue)}#steps li:before,#week .meal-detail .meal-steps>li:before{background:var(--blue-soft);color:var(--blue);border:1px solid var(--line)}#recipeSides{background:var(--grocery-soft);color:var(--grocery);border-radius:8px;border:1px solid var(--line)}#time{background:var(--soft);color:var(--muted);border-color:var(--line)}#week>li{border:1px solid var(--line);border-left:3px solid var(--planner);border-radius:10px}#week .meal-title{color:var(--text)}.stat{background:var(--surface)!important;border:1px solid var(--line);border-top:3px solid var(--metric,var(--nutrition));border-radius:10px}.stat strong{font-weight:700}.nutrition-table th{background:var(--soft);color:var(--muted)}.nutrition-table tbody tr:nth-child(even){background:var(--soft)}#total{background:var(--grocery-soft);border-color:var(--line)}#storeChoice{border-color:var(--line)}#storeComparison>*{background:var(--soft)}#grocery li:nth-child(even){background:transparent}#grocery li{border-radius:0;padding-inline:4px}input,select{border-color:var(--line)}
+@media(max-width:760px){header{padding: max(16px,env(safe-area-inset-top)) 18px 18px}section{padding:18px;border-radius:14px}nav{border-radius:14px 14px 0 0;border:0;border-top:1px solid #34495d;padding-bottom:calc(8px + env(safe-area-inset-bottom))}nav button{border-radius:9px}nav button[aria-selected=true]{background:#e8eff5;color:#14283f}#panel-recipes>.recipe-grid>div{padding:16px}h1{font-size:29px}}
+@media(prefers-color-scheme:dark){:root{--bg:#101923;--surface:#192634;--soft:#202f3e;--text:#edf2f6;--muted:#b5c4d2;--line:#354657;--shadow:0 3px 14px #0002;--recipe:#a7c9e0;--recipe-soft:#24394b;--planner:#8ccdc3;--planner-soft:#203b3a;--nutrition:#c5b4e0;--nutrition-soft:#342d43;--grocery:#a5cfad;--grocery-soft:#263b30;--gold:#e2c58d;--gold-soft:#3b3325;--blue:#a7c9e0;--blue-soft:#24394b;--pink:#dfb2ca;--pink-soft:#3b2c38;--on:#14283f}#save{background:#a7c9e0;color:#14283f}nav button[aria-selected=true]{background:#dbe7f1;color:#14283f}}
+
+
+#week .meal-portion{display:flex;align-items:center;gap:8px;font-size:.875rem;font-weight:600;white-space:nowrap}#week .meal-portion select{min-height:44px;min-width:64px;padding:6px 10px;font:inherit;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit}#week .meal-controls{flex-wrap:wrap;align-items:center}
 </style>
 </head>
 <body>
@@ -66,7 +105,7 @@ nav button{display:flex;align-items:center;justify-content:center;gap:9px;min-he
 </section>
 <section id="panel-planner" role="tabpanel" aria-labelledby="tab-planner" hidden>
   <h2 id="count"></h2>
-  <p class="planner-hint">Open any saved dinner to see its full recipe here. You can keep multiple recipes open.</p>
+  <p class="planner-hint">Choose servings for each dinner independently. Ingredients and grocery totals update automatically. Open any saved dinner to see its full recipe.</p>
   <div class="planner-tools"><button id="expandWeek" type="button">Expand all</button><button id="collapseWeek" type="button">Collapse all</button></div>
   <ol id="week"></ol>
   <button id="clear">Start a new week</button>
@@ -92,10 +131,9 @@ nav button{display:flex;align-items:center;justify-content:center;gap:9px;min-he
 <section id="panel-groceries" role="tabpanel" aria-labelledby="tab-groceries" hidden>
   <h2>Grocery list</h2>
   <label for="storeChoice">Shop at</label>
-  <select id="storeChoice"><option value="aldi">ALDI</option><option value="trader">Trader Joe’s</option><option value="walmart">Walmart</option><option value="mixed">Lowest estimated price per item</option></select>
-  <div id="storeComparison" aria-live="polite" style="display:grid;gap:8px;margin:12px 0"></div>
+  <select id="storeChoice"><option value="aldi">ALDI</option><option value="trader">Trader Joe’s</option><option value="walmart">Walmart</option><option value="wholefoods">Whole Foods Market</option><option value="mixed">Lowest estimated price per item</option></select>
   <p id="total" aria-live="polite"></p>
-  <p><small>Budget estimates in USD, December 2026. Selected staples use published comparisons; other items use modeled estimates from the original price list. Equivalent package sizes assumed; actual prices and availability vary. Not live quotes. <a href="https://joinprox.com/grocery-prices">Staple price reference</a> · <a href="https://dimemeal.com/stores/walmart-vs-aldi/">Additional comparison</a>.</small></p>
+  <p><small>Budget estimates in USD, December 2026. Selected staples use published comparisons; other items use modeled estimates from the original price list. Whole Foods Market prices are modeled at 135% of the original baseline, not independently verified retailer prices. Equivalent package sizes assumed; actual prices and availability vary. Not live quotes. <a href="https://joinprox.com/grocery-prices">Staple price reference</a> · <a href="https://dimemeal.com/stores/walmart-vs-aldi/">Additional comparison</a>.</small></p>
   <ul id="grocery"></ul>
 
 </section>
@@ -1169,14 +1207,13 @@ recipes.forEach((r,i)=>{
 let current = -1;
 
 // Resize the number at the start of an ingredient, such as "1 1/2 lb chicken".
-function scale(item, recipe) {
+function scale(item, recipe, wanted = Number(document.getElementById("people").value)) {
   const match = item.match(/^(\d+ \d+\/\d+|\d+\/\d+|\d+)(?= )/);
   if (!match) return item; // "Salt" and similar lines stay as written
   const value = match[0].split(" ").reduce((sum, part) => {
     const [top, bottom] = part.split("/");
     return sum + Number(top) / Number(bottom || 1);
   }, 0);
-  const wanted = Number(document.getElementById("people").value);
   const amount = value * wanted / recipe.servings;
 
   // Round to the nearest eighth or third, whichever is closer.
@@ -1211,6 +1248,19 @@ try {
   const saved = JSON.parse(localStorage.getItem("week")) || [];
   week = saved.filter(name => recipes.some(r => r.name === name)).slice(0, 7);
 } catch (e) {}
+
+// Keep saved meal portions independent of the recipe browser.
+let mealServings = Object.create(null);
+try {
+  const stored = JSON.parse(localStorage.getItem("mealServings") || "{}");
+  const fallback = Number(localStorage.getItem("people")) || 4;
+  for (const name of week) {
+    const n = Number(stored?.[name]);
+    mealServings[name] = Number.isInteger(n) && n >= 1 && n <= 8 ? n : Math.min(8, Math.max(1, Math.round(fallback)));
+  }
+  localStorage.setItem("mealServings", JSON.stringify(mealServings));
+} catch(e) {}
+function savedServings(name) { return mealServings[name] || 4; }
 
 function show(index) {
   current = index;
@@ -1463,7 +1513,7 @@ let pantry = [];
 try { pantry = JSON.parse(localStorage.getItem("pantry")) || []; } catch (e) {}
 
 
-const STORES = {aldi:"ALDI", trader:"Trader Joe’s", walmart:"Walmart"};
+const STORES = {aldi:"ALDI", trader:"Trader Joe’s", walmart:"Walmart", wholefoods:"Whole Foods Market"};
 const storeKeys = Object.keys(STORES);
 // Equivalent-package estimates; selected staples anchored to published comparisons.
 const priceOverrides = {
@@ -1481,7 +1531,7 @@ const priceOverrides = {
  "Flour, 5 lb bag":[2.15,3.99,2.38]
 };
 function storePrices(label, base) {
- const values = priceOverrides[label] || [base*.88,base*1.15,base*.94];
+ const values = [...(priceOverrides[label] || [base*.88,base*1.15,base*.94]), base*1.35];
  return Object.fromEntries(storeKeys.map((k,i)=>[k,Math.round(values[i]*100)/100]));
 }
 const storeChoice = document.getElementById("storeChoice");
@@ -1496,7 +1546,7 @@ function showGroceries() {
       const parts = /^(Lettuce|Salt and)/.test(original) ? original.split(/, | and /) : [original];
       parts.forEach(part => {
         if (/water$/.test(part) && !/Milk/.test(part)) return;
-        const text = scale(part, r);
+        const text = scale(part, r, savedServings(name));
         const found = readItem(text.replace("Milk or water", "milk"));
         const label = found.product ? found.product[1] : text;
         const need = needs.get(label) || { packs: 0, price: found.product ? found.product[2] : 0, uses: [] };
@@ -1508,7 +1558,7 @@ function showGroceries() {
   });
 
   let total = 0, unknown = 0;
-  const totals = {aldi:0,trader:0,walmart:0,mixed:0};
+  const totals = Object.fromEntries([...storeKeys, "mixed"].map(k => [k, 0]));
   const lines = [...needs].sort((a, b) => a[0].localeCompare(b[0])).map(([label, need]) => {
     const count = Math.max(1, Math.ceil(need.packs - 0.001));
     const prices = storePrices(label,need.price);
@@ -1525,28 +1575,24 @@ function showGroceries() {
       showGroceries();
     });
     if (!box.checked) {
-      total += cost;
-      if (!need.price) unknown++;
-      for (const k of storeKeys) totals[k]+=count*prices[k];
-      totals.mixed+=count*prices[cheapest];
+      if (need.price) {
+        total += cost;
+        for (const k of storeKeys) totals[k] += count * prices[k];
+        totals.mixed += count * prices[cheapest];
+      } else unknown++;
     }
     const tag = document.createElement("label");
-    tag.append(box, " Buy " + count + ": " + label + (need.price ? ", $" + cost.toFixed(2) + " · " + STORES[chosen] : ", price unavailable") + " (for " + need.uses.join(" + ") + ")");
+    tag.append(box, " Buy " + count + ": " + label + (need.price ? ", $" + cost.toFixed(2) + (storeChoice.value === "mixed" ? " · " + STORES[chosen] : "") : ", price unavailable") + " (for " + need.uses.join(" + ") + ")");
     li.append(tag);
     return li;
   });
+  for (const option of storeChoice.options) {
+    const label = option.value === "mixed" ? "Lowest estimated price per item" : STORES[option.value];
+    option.textContent = label + " — $" + totals[option.value].toFixed(2) + (unknown ? "*" : "");
+  }
   document.getElementById("grocery").replaceChildren(...lines);
   document.getElementById("total").textContent =
-    "Estimated to buy: $" + total.toFixed(2) + (unknown ? " (excludes " + unknown + " unpriced items)" : "") + ". Check off anything you already have.";
-  const comparison = document.getElementById("storeComparison");
-  const best = storeKeys.reduce((a,b)=>totals[a]<=totals[b]?a:b);
-  comparison.replaceChildren(...[...storeKeys,"mixed"].map(k=>{
-    const row=document.createElement("div");
-    row.style.cssText="padding:10px 12px;border:1px solid currentColor;border-radius:10px;display:flex;justify-content:space-between;gap:8px";
-    const name=document.createElement("span"); name.textContent=(STORES[k]||"Mixed stores")+(k===best && totals[k]>0?" · Lowest single-store estimate":"");
-    const amount=document.createElement("strong"); amount.textContent="$"+totals[k].toFixed(2);
-    row.append(name,amount); return row;
-  }));
+    "Estimated to buy: $" + total.toFixed(2) + (unknown ? " (* excludes " + unknown + " unpriced items)" : "") + ". Check off anything you already have.";
 }
 
 const expandedMeals = new Set();
@@ -1559,7 +1605,7 @@ function showWeek() {
   document.getElementById("collapseWeek").disabled = !week.length;
   document.getElementById("week").replaceChildren(...week.map((name, index) => {
     const r = recipes.find(recipe => recipe.name === name);
-    const servings = Number(document.getElementById("people").value);
+    const servings = savedServings(name);
     const li = document.createElement("li");
     const heading = document.createElement("div"); heading.className = "meal-heading";
     const title = document.createElement("div"); title.className = "meal-title";
@@ -1583,8 +1629,16 @@ function showWeek() {
       view.textContent = open ? "Hide recipe" : "View recipe";
       view.setAttribute("aria-expanded", String(open));
     }
-    const remove = makeButton("Remove", () => { expandedMeals.delete(name); week = week.filter(n => n !== name); storeWeek(); });
-    controls.append(view, remove); heading.append(title, controls);
+    const remove = makeButton("Remove", () => { expandedMeals.delete(name); delete mealServings[name]; week = week.filter(n => n !== name); storeWeek(); });
+    const portion = document.createElement("label"); portion.className = "meal-portion";
+    portion.textContent = "Servings";
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", "Servings for " + name);
+    for (let n = 1; n <= 8; n++) { const option = document.createElement("option"); option.value = n; option.textContent = n; select.append(option); }
+    select.value = servings;
+    select.addEventListener("change", () => { mealServings[name] = Number(select.value); storeWeek(); document.querySelectorAll(".meal-portion select")[index]?.focus({preventScroll:true}); });
+    portion.append(select);
+    controls.append(portion, view, remove); heading.append(title, controls);
     const summary = document.createElement("p"); summary.className = "meal-summary";
     summary.textContent = `Per serving: ${r.calories} calories · Protein ${r.protein} g · Carbs ${r.carbs} g · Fat ${r.fat} g · Fiber ${r.fiber} g`;
     const grid = document.createElement("div"); grid.className = "recipe-grid";
@@ -1595,7 +1649,7 @@ function showWeek() {
       items.forEach(item => { const line = document.createElement("li"); line.textContent = item; list.append(line); });
       col.append(h, list); return col;
     }
-    grid.append(column("Ingredients", "ul", "meal-ingredients", r.ingredients.map(item => scale(item, r))), column("Cooking instructions", "ol", "meal-steps", r.steps));
+    grid.append(column("Ingredients", "ul", "meal-ingredients", r.ingredients.map(item => scale(item, r, servings))), column("Cooking instructions", "ol", "meal-steps", r.steps));
     detail.append(summary, grid); li.append(heading, detail); sync();
     return li;
   }));
@@ -1605,7 +1659,7 @@ document.getElementById("expandWeek").addEventListener("click", () => { week.for
 document.getElementById("collapseWeek").addEventListener("click", () => { expandedMeals.clear(); showWeek(); });
 
 function storeWeek() {
-  try { localStorage.setItem("week", JSON.stringify(week)); } catch (e) {}
+  try { localStorage.setItem("week", JSON.stringify(week)); localStorage.setItem("mealServings", JSON.stringify(mealServings)); } catch (e) {}
   showWeek();
 }
 
@@ -1718,11 +1772,12 @@ people.addEventListener("change", () => {
 });
 
 document.getElementById("save").addEventListener("click", () => {
+  mealServings[recipes[current].name] = Number(people.value);
   week.push(recipes[current].name);
   storeWeek();
   if (week.length < 7) spin();
 });
-document.getElementById("clear").addEventListener("click", () => { week = []; storeWeek(); });
+document.getElementById("clear").addEventListener("click", () => { week = []; mealServings = Object.create(null); storeWeek(); });
 document.getElementById("spin").addEventListener("click", spin);
 spin();
 showWeek();
