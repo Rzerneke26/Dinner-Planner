@@ -27,10 +27,10 @@ nav button{display:flex;align-items:center;justify-content:center;gap:9px;min-he
 <header><p class="eyebrow">Personal meal planner</p><p class="brand">Tonight’s Dinner</p><p class="subtitle">Plan your meals. Cook with confidence. Shop smarter.</p></header>
 <main>
 <nav role="tablist" aria-label="Meal planner navigation">
-  <button id="tab-recipes" role="tab" aria-controls="panel-recipes" aria-selected="true" data-tab="recipes"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M20 3c-4 2-5 6-5 10h5M20 3v18"/></svg><span>Recipes</span></button>
-  <button id="tab-planner" role="tab" aria-controls="panel-planner" aria-selected="false" data-tab="planner" tabindex="-1">Meal planner</button>
-  <button id="tab-nutrition" role="tab" aria-controls="panel-nutrition" aria-selected="false" data-tab="nutrition" tabindex="-1">Nutrition</button>
-  <button id="tab-groceries" role="tab" aria-controls="panel-groceries" aria-selected="false" data-tab="groceries" tabindex="-1">Groceries</button>
+  <button id="tab-recipes" role="tab" aria-controls="panel-recipes" aria-selected="true" data-tab="recipes"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M20 3c-4 2-5 6-5 10h5M20 3v18"/></svg><span>Recipes</span></button>
+  <button id="tab-planner" role="tab" aria-controls="panel-planner" aria-selected="false" data-tab="planner" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg><span>Meal planner</span></button>
+  <button id="tab-nutrition" role="tab" aria-controls="panel-nutrition" aria-selected="false" data-tab="nutrition" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 17v-5M12 17V8M17 17V4"/></svg><span>Nutrition</span></button>
+  <button id="tab-groceries" role="tab" aria-controls="panel-groceries" aria-selected="false" data-tab="groceries" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg><span>Groceries</span></button>
 </nav>
 <section id="panel-recipes" role="tabpanel" aria-labelledby="tab-recipes">
 
@@ -74,6 +74,7 @@ nav button{display:flex;align-items:center;justify-content:center;gap:9px;min-he
 </section>
 <section id="panel-nutrition" role="tabpanel" aria-labelledby="tab-nutrition" hidden>
   <h2>Weekly nutrition</h2>
+  <p>Daily reference: 2,000 calories per person. Dinner planning target: 600–750 calories (30–37.5% of daily energy). Individual needs vary; breakfast, lunch and snacks are not tracked.</p>
   <p id="nutritionSummary"></p>
   <h3>Average per saved dinner, per person</h3>
   <div class="stats" id="nutritionAverage"></div>
@@ -84,13 +85,17 @@ nav button{display:flex;align-items:center;justify-content:center;gap:9px;min-he
   <p id="macroLegend"></p>
   <h3>Meal breakdown (per serving)</h3>
   <div class="table-wrap"><table class="nutrition-table">
-  <thead><tr><th>Meal</th><th>kcal</th><th>Protein (g)</th><th>Carbs (g)</th><th>Fat (g)</th><th>Fiber (g)</th></tr></thead>
+  <thead><tr><th>Meal</th><th>calories</th><th>Protein (g)</th><th>Carbs (g)</th><th>Fat (g)</th><th>Fiber (g)</th></tr></thead>
   <tbody id="nutritionRows"></tbody></table></div>
-  <p><small>Estimates from your recipe database. Dinner only, not total daily nutrition. Macro percentages use 4 kcal/g for protein and carbs and 9 kcal/g for fat, so they may differ from listed calories.</small></p>
+  <p><small>Approximate original recipe database values plus estimated side nutrition; not independently verified. Side additions improve variety but do not guarantee a nutritionally complete diet. Dinner only, not total daily nutrition. Macro percentages use 4 calories/g for protein and carbs and 9 calories/g for fat, so they may differ from listed calories.</small></p>
 </section>
 <section id="panel-groceries" role="tabpanel" aria-labelledby="tab-groceries" hidden>
   <h2>Grocery list</h2>
-  <p id="total"></p>
+  <label for="storeChoice">Shop at</label>
+  <select id="storeChoice"><option value="aldi">ALDI</option><option value="trader">Trader Joe’s</option><option value="walmart">Walmart</option><option value="mixed">Lowest estimated price per item</option></select>
+  <div id="storeComparison" aria-live="polite" style="display:grid;gap:8px;margin:12px 0"></div>
+  <p id="total" aria-live="polite"></p>
+  <p><small>Budget estimates in USD, December 2026. Selected staples use published comparisons; other items use modeled estimates from the original price list. Equivalent package sizes assumed; actual prices and availability vary. Not live quotes. <a href="https://joinprox.com/grocery-prices">Staple price reference</a> · <a href="https://dimemeal.com/stores/walmart-vs-aldi/">Additional comparison</a>.</small></p>
   <ul id="grocery"></ul>
 
 </section>
@@ -1110,6 +1115,57 @@ const mealDescriptions = {
 };
 
 
+// Balanced dinner additions. Values are approximate per person.
+const healthySides = [
+ {name:'Steamed broccoli', ingredients:['1 cup broccoli'], steps:'Steam broccoli until tender-crisp, about 5–7 minutes.', n:[55,4,11,0.6,5], time:7, kind:'veg'},
+ {name:'Steamed green beans', ingredients:['1 cup green beans'], steps:'Steam green beans for 5–8 minutes until tender-crisp.', n:[44,2,10,0.3,4], time:8, kind:'veg'},
+ {name:'Romaine and tomato salad', ingredients:['2 cups romaine','1 tomatoes','1 tsp olive oil'], steps:'Wash and chop romaine and tomato; toss with olive oil.', n:[78,2,8,5,3], time:5, kind:'veg'},
+ {name:'Steamed peas', ingredients:['1 cup peas'], steps:'Steam peas for 4–6 minutes until hot and tender.', n:[134,9,25,0.4,9], time:6, kind:'veg'},
+ {name:'Brown rice', ingredients:['1/4 cup brown rice'], steps:'Cook brown rice according to package directions, until tender.', n:[170,4,36,1.5,2], time:45, kind:'grain'},
+ {name:'Roasted carrots', ingredients:['2 carrots','1 tsp olive oil'], steps:'Slice carrots, toss with oil and roast at 425°F for 20–25 minutes.', n:[90,1,12,5,4], time:25, kind:'veg'},
+ {name:'Roasted zucchini', ingredients:['1 zucchini','1 tsp olive oil'], steps:'Slice zucchini, toss with oil and roast at 425°F for 15–20 minutes.', n:[75,2,7,5,2], time:20, kind:'veg'},
+ {name:'Roasted cauliflower', ingredients:['1 cup cauliflower','1 tsp olive oil'], steps:'Toss florets with oil and roast at 425°F for 20–25 minutes.', n:[70,2,5,5,2], time:25, kind:'veg'},
+ {name:'Roasted Brussels sprouts', ingredients:['1 cup Brussels sprouts','1 tsp olive oil'], steps:'Halve sprouts, toss with oil and roast at 425°F for 20–25 minutes.', n:[80,3,8,5,3], time:25, kind:'veg'},
+ {name:'Sautéed spinach', ingredients:['2 cups spinach','1 tsp olive oil'], steps:'Heat oil in a skillet and sauté spinach until wilted, 2–3 minutes.', n:[55,2,2,5,1], time:5, kind:'veg'},
+ {name:'Roasted asparagus', ingredients:['4 oz asparagus','1 tsp olive oil'], steps:'Trim asparagus, toss with oil and roast at 425°F for 12–15 minutes.', n:[65,3,4,5,2], time:15, kind:'veg'},
+ {name:'Quinoa', ingredients:['1/4 cup quinoa'], steps:'Rinse quinoa and simmer according to package directions.', n:[160,6,29,3,3], time:20, kind:'grain'},
+ {name:'Baked sweet potato', ingredients:['1 sweet potato'], steps:'Pierce potato and bake at 425°F until tender, 40–50 minutes.', n:[112,2,26,0,4], time:50, kind:'grain'},
+ {name:'Warm chickpeas', ingredients:['1/2 cup chickpeas'], steps:'Drain and rinse canned chickpeas; warm in a saucepan.', n:[135,7,22,2,6], time:5, kind:'protein'},
+ {name:'Black bean side', ingredients:['1/2 cup black beans'], steps:'Drain and rinse canned black beans; heat until steaming.', n:[110,7,20,0.5,7], time:5, kind:'protein'},
+ {name:'Steamed edamame', ingredients:['1/2 cup shelled edamame'], steps:'Cook frozen shelled edamame according to package directions.', n:[95,9,7,4,4], time:6, kind:'protein'},
+ {name:'Fresh apple', ingredients:['1 apples'], steps:'Wash and slice the apple; serve fresh.', n:[95,0.5,25,0.3,4.4], time:3, kind:'fruit'},
+ {name:'Fresh orange', ingredients:['1 orange'], steps:'Peel and divide into segments.', n:[62,1,15,0,3], time:3, kind:'fruit'},
+ {name:'Fresh strawberries', ingredients:['1 cup strawberries'], steps:'Wash, hull and slice strawberries.', n:[50,1,12,0.5,3], time:5, kind:'fruit'},
+ {name:'Fresh blueberries', ingredients:['1 cup blueberries'], steps:'Rinse blueberries and serve.', n:[84,1,21,0.5,4], time:3, kind:'fruit'}
+];
+function sideQuantity(item, servings) {
+ const m=item.match(/^(\d+)(?:\/(\d+))? /); const amount=Number(m[1])/Number(m[2]||1)*servings;
+ const whole=Math.floor(amount), quarters=Math.round((amount-whole)*4);
+ return (quarters===4?String(whole+1):[whole||'', ['', '1/4','1/2','3/4'][quarters]].filter(Boolean).join(' '))+ ' '+item.slice(m[0].length);
+}
+recipes.forEach((r,i)=>{
+ const original=r.ingredients.join(' ').toLowerCase();
+ const vegs=healthySides.filter(x=>x.kind==='veg' && !x.ingredients.some(a=>original.includes(a.replace(/^\d+(?:\/\d+)? (?:cups? )?/,''))));
+ const options=vegs.length?vegs:healthySides.filter(x=>x.kind==='veg');
+ const chosen=[options[i%options.length]];
+ let kcal=r.calories+chosen[0].n[0], protein=r.protein+chosen[0].n[1];
+ const add=x=>{chosen.push(x); kcal+=x.n[0]; protein+=x.n[1];};
+ const pick=(kind)=>{const pool=healthySides.filter(x=>x.kind===kind && !chosen.includes(x) && kcal+x.n[0]<=750); return pool.length?pool[i%pool.length]:null;};
+ const tryAdd=kind=>{const x=pick(kind); if(x) add(x);};
+ if(protein<25) tryAdd('protein');
+ if(kcal<600 && !/rice|pasta|spaghetti|noodle|bread|bun|potato|tortilla|crust|pita|quinoa|couscous|penne|ziti|macaroni/.test(original)) tryAdd('grain');
+ if(kcal<600) tryAdd('fruit');
+ if(kcal<600) tryAdd('protein');
+ if(kcal<600) tryAdd('grain');
+ if(kcal<600) tryAdd('veg');
+ r.healthySides=chosen.map(x=>x.name).join(', ');
+ r.ingredients.push(...chosen.flatMap(x=>x.ingredients.map(a=>sideQuantity(a,r.servings))));
+ r.steps.unshift('Prepare the following sides in parallel with the main dish when possible: '+chosen.map(x=>x.name).join(', ')+'.');
+ r.steps.push(...chosen.map(x=>x.name+': '+x.steps));
+ ['calories','protein','carbs','fat','fiber'].forEach((k,j)=>r[k]=Math.round((r[k]+chosen.reduce((sum,x)=>sum+x.n[j],0))*10)/10);
+ r.time=Math.max(r.time,...chosen.map(x=>x.time));
+});
+
 let current = -1;
 
 // Resize the number at the start of an ingredient, such as "1 1/2 lb chicken".
@@ -1161,8 +1217,8 @@ function show(index) {
   const r = recipes[current];
   document.getElementById("name").textContent = r.name;
   document.getElementById("recipeDescription").textContent = mealDescriptions[r.name].description;
-  document.getElementById("recipeSides").textContent = "Included sides: " + mealDescriptions[r.name].sides;
-  document.getElementById("time").textContent = "About " + r.time + " minutes. Serves " + document.getElementById("people").value + ", about " + r.calories + " calories per serving." +
+  document.getElementById("recipeSides").textContent = "Added healthy sides: " + r.healthySides + (mealDescriptions[r.name].sides === "No separate side specified" ? "" : " · Original included sides: " + mealDescriptions[r.name].sides);
+  document.getElementById("time").textContent = "About " + r.time + " minutes. Serves " + document.getElementById("people").value + ", about " + r.calories + " calories per serving (" + Math.round(r.calories/2000*100) + "% of 2,000 calories)." +
     " Protein " + r.protein + " g, carbs " + r.carbs + " g, fat " + r.fat + " g, fiber " + r.fiber + " g.";
   fillList("ingredients", r.ingredients.map(item => scale(item, r)));
   fillList("steps", r.steps);
@@ -1186,6 +1242,14 @@ function makeButton(text, action) {
 // Store packages: [match, name on list, price, how much one package holds].
 // "" means a simple count. Change these to match your store.
 const PRODUCTS = [
+ [/brown rice/i,"Brown rice, 1 lb bag",2.5,{cup:2.5}],
+ [/sweet potato/i,"Sweet potatoes, each",1,{"":1}],
+ [/cauliflower/i,"Cauliflower florets, 12 oz bag",3,{cup:3}],
+ [/Brussels sprouts/i,"Brussels sprouts, 12 oz bag",3.5,{cup:3}],
+ [/shelled edamame/i,"Shelled edamame, 12 oz bag",3,{cup:2}],
+ [/strawberries/i,"Strawberries, 1 lb",3.5,{cup:3}],
+ [/blueberries/i,"Blueberries, pint",4,{cup:2}],
+ [/^orange$/i,"Oranges, each",1,{"":1}],
  [/ground chicken/i,"Ground chicken, 1 lb",4.5,{"lb": 1}],
  [/ground pork/i,"Ground pork, 1 lb",4,{"lb": 1}],
  [/pork tenderloin/i,"Pork tenderloin, per lb",5,{"lb": 1}],
@@ -1285,11 +1349,11 @@ const PRODUCTS = [
  [/crushed tomatoes/,"Crushed tomatoes, 28 oz can",2,{can:1}],
  [/tomato sauce/,"Tomato sauce, 15 oz can",1,{cup:1.75}],
  [/kidney/,"Kidney beans, can",1,{can:1}],
- [/black beans/,"Black beans, can",1,{can:1}],
+ [/black beans/,"Black beans, can",1,{can:1,cup:1.5}],
  [/white beans/,"White beans, can",1,{can:1}],
  [/refried/,"Refried beans, can",1.25,{can:1}],
  [/lentils/,"Dried lentils, 1 lb bag",2,{cup:2.25}],
- [/chickpeas/,"Chickpeas, can",1,{can:1}],
+ [/chickpeas/,"Chickpeas, can",1,{can:1,cup:1.5}],
  [/coconut/,"Coconut milk, can",2,{can:1}],
  [/chili \(/,"Canned chili, 15 oz",2,{can:1}],
  [/broth/,"Broth, 32 oz carton",2,{cup:4}],
@@ -1398,6 +1462,32 @@ function readItem(text) {
 let pantry = [];
 try { pantry = JSON.parse(localStorage.getItem("pantry")) || []; } catch (e) {}
 
+
+const STORES = {aldi:"ALDI", trader:"Trader Joe’s", walmart:"Walmart"};
+const storeKeys = Object.keys(STORES);
+// Equivalent-package estimates; selected staples anchored to published comparisons.
+const priceOverrides = {
+ "Chicken breast, per lb":[1.99,7.99,2.99],
+ "Ground beef, 1 lb":[5.28,6.49,4.81],
+ "Eggs, dozen":[1.85,3.99,1.84],
+ "Milk, half gallon":[1.60,2.50,1.63],
+ "Shredded cheese, 8 oz bag":[1.75,2.50,1.91],
+ "Butter, 1 lb":[2.19,4.49,2.96],
+ "White rice, 2 lb bag":[1.96,2.99,1.16],
+ "Lemons, each":[.41,.69,.51],
+ "Lime, each":[.41,.49,.20],
+ "Potatoes, 5 lb bag":[2.20,6.65,2.60],
+ "Green beans, 1 lb":[3.19,3.49,2.99],
+ "Flour, 5 lb bag":[2.15,3.99,2.38]
+};
+function storePrices(label, base) {
+ const values = priceOverrides[label] || [base*.88,base*1.15,base*.94];
+ return Object.fromEntries(storeKeys.map((k,i)=>[k,Math.round(values[i]*100)/100]));
+}
+const storeChoice = document.getElementById("storeChoice");
+try { const saved=localStorage.getItem("groceryStore"); if ([...storeKeys,"mixed"].includes(saved)) storeChoice.value=saved; } catch(e) {}
+storeChoice.addEventListener("change",()=>{try{localStorage.setItem("groceryStore",storeChoice.value)}catch(e){} showGroceries();});
+
 function showGroceries() {
   const needs = new Map();
   week.forEach(name => {
@@ -1417,10 +1507,14 @@ function showGroceries() {
     });
   });
 
-  let total = 0;
+  let total = 0, unknown = 0;
+  const totals = {aldi:0,trader:0,walmart:0,mixed:0};
   const lines = [...needs].sort((a, b) => a[0].localeCompare(b[0])).map(([label, need]) => {
     const count = Math.max(1, Math.ceil(need.packs - 0.001));
-    const cost = count * need.price;
+    const prices = storePrices(label,need.price);
+    const cheapest = storeKeys.reduce((a,b)=>prices[a]<=prices[b]?a:b);
+    const chosen = storeChoice.value === "mixed" ? cheapest : storeChoice.value;
+    const cost = count * prices[chosen];
     const li = document.createElement("li");
     const box = document.createElement("input");
     box.type = "checkbox";
@@ -1430,15 +1524,29 @@ function showGroceries() {
       try { localStorage.setItem("pantry", JSON.stringify(pantry)); } catch (e) {}
       showGroceries();
     });
-    if (!box.checked) total += cost;
+    if (!box.checked) {
+      total += cost;
+      if (!need.price) unknown++;
+      for (const k of storeKeys) totals[k]+=count*prices[k];
+      totals.mixed+=count*prices[cheapest];
+    }
     const tag = document.createElement("label");
-    tag.append(box, " Buy " + count + ": " + label + ", $" + cost.toFixed(2) + " (for " + need.uses.join(" + ") + ")");
+    tag.append(box, " Buy " + count + ": " + label + (need.price ? ", $" + cost.toFixed(2) + " · " + STORES[chosen] : ", price unavailable") + " (for " + need.uses.join(" + ") + ")");
     li.append(tag);
     return li;
   });
   document.getElementById("grocery").replaceChildren(...lines);
   document.getElementById("total").textContent =
-    "Estimated to buy: $" + total.toFixed(2) + ". Check off anything you already have.";
+    "Estimated to buy: $" + total.toFixed(2) + (unknown ? " (excludes " + unknown + " unpriced items)" : "") + ". Check off anything you already have.";
+  const comparison = document.getElementById("storeComparison");
+  const best = storeKeys.reduce((a,b)=>totals[a]<=totals[b]?a:b);
+  comparison.replaceChildren(...[...storeKeys,"mixed"].map(k=>{
+    const row=document.createElement("div");
+    row.style.cssText="padding:10px 12px;border:1px solid currentColor;border-radius:10px;display:flex;justify-content:space-between;gap:8px";
+    const name=document.createElement("span"); name.textContent=(STORES[k]||"Mixed stores")+(k===best && totals[k]>0?" · Lowest single-store estimate":"");
+    const amount=document.createElement("strong"); amount.textContent="$"+totals[k].toFixed(2);
+    row.append(name,amount); return row;
+  }));
 }
 
 const expandedMeals = new Set();
@@ -1459,7 +1567,7 @@ function showWeek() {
     const meta = document.createElement("small"); meta.className = "meal-meta";
     meta.textContent = `${r.time} min · ${servings} servings`;
     const description = document.createElement("p"); description.className = "recipe-description"; description.textContent = mealDescriptions[name].description;
-    const sides = document.createElement("p"); sides.className = "recipe-sides"; sides.textContent = "Included sides: " + mealDescriptions[name].sides;
+    const sides = document.createElement("p"); sides.className = "recipe-sides"; sides.textContent = "Added healthy sides: " + r.healthySides + (mealDescriptions[name].sides === "No separate side specified" ? "" : " · Original included sides: " + mealDescriptions[name].sides);
     title.append(description, sides, meta);
     const controls = document.createElement("div"); controls.className = "meal-controls";
     const detail = document.createElement("div"); detail.className = "meal-detail";
@@ -1478,7 +1586,7 @@ function showWeek() {
     const remove = makeButton("Remove", () => { expandedMeals.delete(name); week = week.filter(n => n !== name); storeWeek(); });
     controls.append(view, remove); heading.append(title, controls);
     const summary = document.createElement("p"); summary.className = "meal-summary";
-    summary.textContent = `Per serving: ${r.calories} kcal · Protein ${r.protein} g · Carbs ${r.carbs} g · Fat ${r.fat} g · Fiber ${r.fiber} g`;
+    summary.textContent = `Per serving: ${r.calories} calories · Protein ${r.protein} g · Carbs ${r.carbs} g · Fat ${r.fat} g · Fiber ${r.fiber} g`;
     const grid = document.createElement("div"); grid.className = "recipe-grid";
     function column(label, tag, className, items) {
       const col = document.createElement("div");
@@ -1575,9 +1683,9 @@ tabs.forEach((tab, index) => {
 });
 function showNutrition() {
   const meals = week.map(name => recipes.find(r => r.name === name)).filter(Boolean);
-  const metrics = [["calories","Calories","kcal"],["protein","Protein","g"],["carbs","Carbohydrates","g"],["fat","Fat","g"],["fiber","Fiber","g"]];
+  const metrics = [["calories","Calories","calories"],["protein","Protein","g"],["carbs","Carbohydrates","g"],["fat","Fat","g"],["fiber","Fiber","g"]];
   const totals = Object.fromEntries(metrics.map(([key]) => [key, meals.reduce((sum,r) => sum + r[key],0)]));
-  document.getElementById("nutritionSummary").textContent = meals.length ? `${meals.length} of 7 dinners planned. Averages include saved dinners only.` : "Save dinners in Recipes to see your nutrition dashboard.";
+  document.getElementById("nutritionSummary").textContent = meals.length ? `${meals.length} of 7 dinners planned. Averages include saved dinners and sides only. Average dinner: ${Math.round(totals.calories/meals.length/2000*100)}% of the 2,000 calories daily reference.` : "Save dinners in Recipes to see your nutrition dashboard.";
   function cards(id, divisor) {
     document.getElementById(id).replaceChildren(...metrics.map(([key,label,unit]) => {
       const card = document.createElement("div"); card.className = "stat";
