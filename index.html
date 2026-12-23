@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#14283f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Dinner Planner</title>
+<title>Meals for You</title>
 <style>
 :root{color-scheme:light;--bg:#f1f4f8;--surface:#fff;--soft:#f6f8fb;--text:#17263b;--muted:#59697e;--accent:#244c78;--on:#fff;--line:#dce3ec;--shadow:0 8px 28px #142c4810;--nav:#14283f}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101827;--surface:#192538;--soft:#202e43;--text:#edf2f9;--muted:#aebdd0;--accent:#a5c9f3;--on:#14283f;--line:#35445a;--shadow:0 8px 28px #0002;--nav:#101c2d}}
@@ -155,13 +155,68 @@ body{font-size:15px;line-height:1.65}header{background:#14283f;border-bottom:1px
 .recipe-image{display:block;width:100%;max-height:520px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;margin:0 0 20px}
 .meal-photo{display:block;margin:8px 0;width:100%;max-width:160px;aspect-ratio:4/3;object-fit:cover;border-radius:9px;flex:none}
 @media(max-width:760px){.recipe-image{max-height:none;margin:0 0 16px;border-radius:11px}.meal-photo{max-width:110px}}
+
+/* Department-specific, high-contrast grocery headers. */
+#grocery .grocery-department h3{background:var(--department-color,#56616F);color:#fff;border-bottom:0}
+#grocery .grocery-department[data-department="Produce"]{--department-color:#397044}
+#grocery .grocery-department[data-department="Meat & Seafood"]{--department-color:#963F48}
+#grocery .grocery-department[data-department="Deli & Prepared Foods"]{--department-color:#0F6D70}
+#grocery .grocery-department[data-department="Dairy & Eggs"]{--department-color:#315C92}
+#grocery .grocery-department[data-department="Bakery & Bread"]{--department-color:#92601A}
+#grocery .grocery-department[data-department="Pantry & Dry Goods"]{--department-color:#65518D}
+#grocery .grocery-department[data-department="Spices & Seasonings"]{--department-color:#A44A27}
+#grocery .grocery-department[data-department="Frozen Foods"]{--department-color:#326B8C}
+#grocery .grocery-department[data-department="Other Items"]{--department-color:#56616F}
+
+/* Bulleted ingredient lists on recipe and saved-meal views. */
+#ingredients,
+#week .meal-detail .meal-ingredients {
+  list-style:disc outside;
+  padding-left:1.4rem;
+}
+#ingredients > li::marker,
+#week .meal-detail .meal-ingredients > li::marker {
+  color:var(--accent);
+  font-size:1.1em;
+}
+
+/* Favorites: persistent saved recipes and a fifth mobile navigation tab. */
+nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+#tab-favorites{--tab-color:#80546b}
+#panel-favorites{--accent:var(--pink);--soft:var(--pink-soft)}
+.recipe-label-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.recipe-label-row .section-kicker{margin:0}
+.favorite-toggle{background:var(--surface);color:var(--pink);border:1px solid var(--line);font-size:14px;display:inline-flex;align-items:center;gap:7px;justify-content:center;padding:8px 12px}
+.favorite-toggle[aria-pressed=true]{background:var(--pink-soft);color:var(--pink);border-color:var(--pink)}
+.favorite-toggle svg{width:19px;height:19px;flex:none}
+.favorite-toggle[aria-pressed=true] svg{fill:currentColor}
+#favoritesList{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.favorite-card{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid var(--line);background:var(--surface);border-radius:12px;min-width:0}
+.favorite-card-main{display:flex;align-items:center;gap:12px;min-width:0}
+.favorite-card img{width:112px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;flex:none}
+.favorite-card h3{font-size:16px;line-height:1.35;margin:0 0 5px;color:var(--text);overflow-wrap:anywhere}
+.favorite-card .favorite-card-info{min-width:0;flex:1}
+.favorite-card small{display:block;line-height:1.45}
+.favorite-card-actions{display:flex;gap:8px}
+.favorite-card-actions button{flex:1;min-width:0;padding:8px 10px;font-size:13px}
+.favorite-card-actions .favorite-remove{background:var(--surface);color:var(--pink);border-color:var(--line)}
+.favorite-empty{border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:20px;color:var(--muted)}
+.favorite-empty p{margin:0 0 12px}
+@media(max-width:760px){
+  nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+  nav button{font-size:10px;min-width:0;padding-inline:1px}
+  nav button span{white-space:normal;overflow-wrap:normal;text-align:center}
+  #favoritesList{grid-template-columns:minmax(0,1fr)}
+  .favorite-card img{width:100px}
+}
 </style>
 </head>
 <body>
-<header><p class="eyebrow">Personal meal planner</p><p class="brand">Dinner Planner</p><p class="subtitle">Plan your meals. Cook with confidence. Shop smarter.</p></header>
+<header><p class="eyebrow">Personal meal planner</p><p class="brand">Meals for You</p><p class="subtitle">Plan your meals. Cook with confidence. Shop smarter.</p></header>
 <main>
 <nav role="tablist" aria-label="Meal planner navigation">
   <button id="tab-recipes" role="tab" aria-controls="panel-recipes" aria-selected="true" data-tab="recipes"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M20 3c-4 2-5 6-5 10h5M20 3v18"/></svg><span>Recipes</span></button>
+  <button id="tab-favorites" role="tab" aria-controls="panel-favorites" aria-selected="false" data-tab="favorites" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg><span>Favorites</span></button>
   <button id="tab-planner" role="tab" aria-controls="panel-planner" aria-selected="false" data-tab="planner" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2m4 0h2"/></svg><span>Meal planner</span></button>
   <button id="tab-nutrition" role="tab" aria-controls="panel-nutrition" aria-selected="false" data-tab="nutrition" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 17v-5M12 17V8M17 17V4"/></svg><span>Nutrition</span></button>
   <button id="tab-groceries" role="tab" aria-controls="panel-groceries" aria-selected="false" data-tab="groceries" tabindex="-1"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/></svg><span>Groceries</span></button>
@@ -183,7 +238,7 @@ body{font-size:15px;line-height:1.65}header{background:#14283f;border-bottom:1px
       <option>1</option><option>2</option><option>3</option><option selected>4</option>
       <option>5</option><option>6</option><option>7</option><option>8</option>
     </select></p>
-  <p class="section-kicker">Selected recipe</p>
+  <div class="recipe-label-row"><p class="section-kicker">Selected recipe</p><button id="favoriteRecipe" class="favorite-toggle" type="button" aria-pressed="false"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg><span>Favorite</span></button></div>
   <h1 id="name"></h1>
   <img id="recipeImage" class="recipe-image" alt="" hidden>
   <p id="recipeDescription" class="recipe-description"></p>
@@ -197,6 +252,15 @@ body{font-size:15px;line-height:1.65}header{background:#14283f;border-bottom:1px
   <ol id="steps"></ol></div></div>
 
 
+</section>
+<section id="panel-favorites" role="tabpanel" aria-labelledby="tab-favorites" hidden>
+  <h2>Favorite meals</h2>
+  <p id="favoriteCount" aria-live="polite" class="planner-hint"></p>
+  <div id="favoriteEmpty" class="favorite-empty" hidden>
+    <p>Save meals you love using the heart button on any recipe.</p>
+    <button id="browseFavorites" type="button">Browse recipes</button>
+  </div>
+  <ul id="favoritesList"></ul>
 </section>
 <section id="panel-planner" role="tabpanel" aria-labelledby="tab-planner" hidden>
   <h2 id="count"></h2>
@@ -222,12 +286,11 @@ body{font-size:15px;line-height:1.65}header{background:#14283f;border-bottom:1px
   <h2>Grocery list</h2>
   <label for="storeChoice">Shop at</label>
   <select id="storeChoice"><option value="aldi">ALDI</option><option value="trader">Trader Joe’s</option><option value="walmart">Walmart</option><option value="wholefoods">Whole Foods Market</option><option value="mixed">Lowest estimated price per item</option></select>
-  <p><small>Check off anything you already have. * Totals exclude unpriced items.</small></p>
-  <p><small>Budget estimates in USD, December 2026. ALDI, Walmart and Trader Joe’s use published U.S. price comparisons for selected staples, normalized to equivalent quantities where necessary, plus modeled department-based estimates for other items. Some package prices are inferred, and product grades may differ. Whole Foods retains its prior multi-location benchmark and modeled estimates. These are not verified nationwide averages or live quotes; actual package sizes, prices and availability vary. Sources: <a href="https://grocerychop.com/blog/is-trader-joes-expensive">Multi-location staple comparison</a> · <a href="https://normalmoneymath.com/walmart-vs-aldi-grocery-prices/">ALDI/Walmart comparison</a> · <a href="https://www.thepennyhoarder.com/save-money/aldi-vs-trader-joes/">ALDI/Trader Joe’s comparison</a> · <a href="https://thesavvybite.com/aldi-vs-walmart-which-is-cheaper/">Additional staple prices</a> · <a href="https://www.breadandbutterprices.com/store/wholefoods">Whole Foods benchmark</a>.</small></p>
+  <p><small>Check off anything you already have. Prices are estimates; actual prices may vary. * Totals exclude unpriced items.</small></p>
   <ul id="grocery"></ul>
 
 </section>
-<footer>Dinner Planner · Meal planning made simple</footer></main>
+<footer>Meals for You · Meal planning made simple</footer></main>
 <script>
 // 1. Your recipes. Copy a block to add more.
 const recipes = [
@@ -1295,6 +1358,13 @@ recipes.forEach((r,i)=>{
 });
 
 let current = -1;
+const FAVORITES_KEY = "mealsForYouFavorites";
+let favorites = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+  if (Array.isArray(saved)) favorites = new Set(saved.filter(name => recipes.some(r => r.name === name)));
+} catch (e) {}
+
 
 // Resize the number at the start of an ingredient, such as "1 1/2 lb chicken".
 function scale(item, recipe, wanted = Number(document.getElementById("people").value)) {
@@ -1379,13 +1449,16 @@ function show(index) {
   current = index;
   const r = recipes[current];
   document.getElementById("name").textContent = recipeTitle(r.name);
-  setRecipePhoto(document.getElementById("recipeImage"), r);
+  const recipePhoto = document.getElementById("recipeImage");
+  document.getElementById("name").after(recipePhoto);
+  setRecipePhoto(recipePhoto, r);
   document.getElementById("recipeDescription").textContent = mealDescription(r);
   document.getElementById("time").textContent = "About " + r.time + " minutes. Serves " + document.getElementById("people").value + ", about " + r.calories + " calories per serving (" + Math.round(r.calories/2000*100) + "% of 2,000 calories)." +
     " Protein " + r.protein + " g, carbs " + r.carbs + " g, fat " + r.fat + " g, fiber " + r.fiber + " g.";
   fillList("ingredients", r.ingredients.map(item => scale(item, r)));
   fillList("steps", r.steps);
   updateSaveButton();
+  updateFavoriteButton();
 }
 
 function updateSaveButton() {
@@ -1400,6 +1473,46 @@ function makeButton(text, action) {
   button.textContent = text;
   button.addEventListener("click", action);
   return button;
+}
+
+
+function updateFavoriteButton() {
+  const button = document.getElementById("favoriteRecipe");
+  if (current < 0) return;
+  const active = favorites.has(recipes[current].name);
+  button.setAttribute("aria-pressed", String(active));
+  button.querySelector("span").textContent = active ? "Favorited" : "Favorite";
+  button.setAttribute("aria-label", (active ? "Remove " : "Add ") + recipeTitle(recipes[current].name) + (active ? " from favorites" : " to favorites"));
+}
+function toggleFavorite(name) {
+  if (!recipes.some(r => r.name === name)) return;
+  if (favorites.has(name)) favorites.delete(name); else favorites.add(name);
+  try { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...favorites])); } catch(e) {}
+  updateFavoriteButton();
+  showFavorites();
+}
+function showFavorites() {
+  const saved = recipes.filter(r => favorites.has(r.name)).sort((a,b)=>a.name.localeCompare(b.name));
+  document.getElementById("favoriteCount").textContent = saved.length + (saved.length === 1 ? " favorite meal" : " favorite meals");
+  document.getElementById("favoriteEmpty").hidden = saved.length > 0;
+  document.getElementById("favoritesList").replaceChildren(...saved.map(r => {
+    const card = document.createElement("li"); card.className = "favorite-card";
+    const main = document.createElement("div"); main.className = "favorite-card-main";
+    const photo = document.createElement("img"); photo.loading = "lazy"; setRecipePhoto(photo,r);
+    const info = document.createElement("div"); info.className = "favorite-card-info";
+    const title = document.createElement("h3"); title.textContent = recipeTitle(r.name);
+    const meta = document.createElement("small"); meta.textContent = r.time + " min · " + r.calories + " calories per serving";
+    info.append(title,meta); main.append(photo,info);
+    const actions = document.createElement("div"); actions.className = "favorite-card-actions";
+    const view = makeButton("View recipe", () => {
+      show(recipes.indexOf(r)); openTab("recipes"); window.scrollTo({top:0,behavior:"auto"});
+    });
+    view.setAttribute("aria-label","View "+recipeTitle(r.name));
+    const remove = makeButton("Remove",()=>toggleFavorite(r.name));
+    remove.className = "favorite-remove";
+    remove.setAttribute("aria-label","Remove "+recipeTitle(r.name)+" from favorites");
+    actions.append(view,remove); card.append(main,actions); return card;
+  }));
 }
 
 // Store packages: [match, name on list, price, how much one package holds].
@@ -1751,7 +1864,7 @@ function showGroceries() {
   const sections = [];
   for (const [department, items] of groups) {
     if (!items.length) continue;
-    const group = document.createElement("li"); group.className = "grocery-department";
+    const group = document.createElement("li"); group.className = "grocery-department"; group.dataset.department = department;
     const heading = document.createElement("h3"); heading.textContent = department;
     const list = document.createElement("ul"); list.className = "grocery-department-items";
     list.append(...items); group.append(heading, list); sections.push(group);
@@ -1879,6 +1992,7 @@ searchInput.addEventListener("input", searchRecipes);
 
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 function openTab(name) {
+  if (name === "favorites") showFavorites();
   tabs.forEach(tab => {
     const active = tab.dataset.tab === name;
     tab.setAttribute("aria-selected", String(active));
@@ -1959,8 +2073,16 @@ document.getElementById("save").addEventListener("click", () => {
   storeWeek();
   if (week.length < 7) spin();
 });
-document.getElementById("clear").addEventListener("click", () => { week = []; mealServings = Object.create(null); storeWeek(); });
+document.getElementById("clear").addEventListener("click", () => {
+  week = [];
+  mealServings = Object.create(null);
+  pantry = [];
+  try { localStorage.setItem("pantry", JSON.stringify(pantry)); } catch (e) {}
+  storeWeek();
+});
 document.getElementById("spin").addEventListener("click", spin);
+document.getElementById("favoriteRecipe").addEventListener("click",()=>{ if(current>=0) toggleFavorite(recipes[current].name); });
+document.getElementById("browseFavorites").addEventListener("click",()=>openTab("recipes"));
 spin();
 showWeek();
 </script>
