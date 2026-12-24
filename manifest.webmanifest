@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Meals for You",
+  "short_name": "Meals for You",
+  "description": "Plan your meals, save favorites, and organize groceries.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#14283f",
+  "background_color": "#14283f",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

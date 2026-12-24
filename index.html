@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14283f">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meals for You">
+<meta name="application-name" content="Meals for You">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <title>Meals for You</title>
+<script>if (window.navigator.standalone === true) document.documentElement.classList.add("ios-standalone");</script>
 <style>
 :root{color-scheme:light;--bg:#f1f4f8;--surface:#fff;--soft:#f6f8fb;--text:#17263b;--muted:#59697e;--accent:#244c78;--on:#fff;--line:#dce3ec;--shadow:0 8px 28px #142c4810;--nav:#14283f}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101827;--surface:#192538;--soft:#202e43;--text:#edf2f9;--muted:#aebdd0;--accent:#a5c9f3;--on:#14283f;--line:#35445a;--shadow:0 8px 28px #0002;--nav:#101c2d}}
@@ -209,10 +215,43 @@ nav{grid-template-columns:repeat(5,minmax(0,1fr))}
   #favoritesList{grid-template-columns:minmax(0,1fr)}
   .favorite-card img{width:100px}
 }
+
+/* Home screen app styling. */
+.app-brand-lockup{display:flex;gap:14px;align-items:center;min-width:0}
+.app-brand-icon{display:block;width:56px;height:56px;border-radius:14px;flex:none;box-shadow:0 2px 8px #07182b40}
+.app-brand-lockup>div{min-width:0}
+@media(max-width:760px){
+  header{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .app-brand-lockup{gap:11px}
+  .app-brand-icon{width:48px;height:48px;border-radius:12px}
+  .brand{font-size:25px}
+  .subtitle{line-height:1.4}
+  main{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  nav{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+  nav button{min-height:54px;gap:4px}
+  nav button[aria-selected=true]{background:#e8eff5;color:#14283f}
+}
+@media(display-mode:standalone){
+  @media(max-width:760px){
+    header{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:13px}
+    .app-brand-lockup .eyebrow,.app-brand-lockup .subtitle{display:none}
+    .app-brand-icon{width:42px;height:42px;border-radius:11px}
+    .brand{font-size:25px}
+    nav{border-radius:16px 16px 0 0;padding-top:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+    main{padding-top:12px;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+  }
+}
+@media(max-width:760px){
+  html.ios-standalone header{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:13px}
+  html.ios-standalone .app-brand-lockup .eyebrow,html.ios-standalone .app-brand-lockup .subtitle{display:none}
+  html.ios-standalone .app-brand-icon{width:42px;height:42px;border-radius:11px}
+  html.ios-standalone nav{border-radius:16px 16px 0 0;padding-top:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  html.ios-standalone main{padding-top:12px;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
-<header><p class="eyebrow">Personal meal planner</p><p class="brand">Meals for You</p><p class="subtitle">Plan your meals. Cook with confidence. Shop smarter.</p></header>
+<header><div class="app-brand-lockup"><img class="app-brand-icon" src="./icons/icon-180.png" width="48" height="48" alt=""><div><p class="eyebrow">Personal meal planner</p><p class="brand">Meals for You</p><p class="subtitle">Plan your meals. Cook with confidence. Shop smarter.</p></div></div></header>
 <main>
 <nav role="tablist" aria-label="Meal planner navigation">
   <button id="tab-recipes" role="tab" aria-controls="panel-recipes" aria-selected="true" data-tab="recipes"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M20 3c-4 2-5 6-5 10h5M20 3v18"/></svg><span>Recipes</span></button>
